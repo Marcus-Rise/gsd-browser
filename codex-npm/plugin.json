@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gsd-browser-native-npm-experiment",
+  "version": "0.2.2-experiment.1",
+  "description": "Experimental GSD Browser package with the upstream skill and a bundled local MCP server.",
+  "license": "MIT OR Apache-2.0"
+}

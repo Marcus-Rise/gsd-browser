@@ -1,0 +1,11 @@
+{
+  "name": "gsd-browser-native-npm-experiment",
+  "version": "0.2.2-experiment.1",
+  "description": "Experimental offline-installable GSD Browser plugin for Codex",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "node": ">=18" },
+  "os": ["darwin", "linux"],
+  "cpu": ["arm64", "x64"],
+  "bin": { "gsd-browser": "bin/gsd-browser" },
+  "files": ["bin/", "docs/", "scripts/", "skills/", "LICENSE-APACHE", "LICENSE-MIT", "mcp.json", "plugin.json", "upstream-release.json"]
+}

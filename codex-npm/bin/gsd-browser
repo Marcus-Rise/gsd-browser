@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+"use strict";
+
+const { constants } = require("node:os");
+const { join } = require("node:path");
+const { spawn } = require("node:child_process");
+
+const platform = `${process.platform}-${process.arch}`;
+const supported = ["darwin-arm64", "darwin-x64", "linux-arm64", "linux-x64"];
+
+if (!supported.includes(platform)) {
+  console.error(`gsd-browser: this archive does not support ${platform}`);
+  process.exit(1);
+}
+
+const executable = join(__dirname, platform, "gsd-browser");
+const child = spawn(executable, process.argv.slice(2), { stdio: "inherit" });
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => child.kill(signal));
+}
+child.once("error", error => {
+  console.error(`gsd-browser: could not start the bundled executable: ${error.message}`);
+  process.exitCode = 1;
+});
+child.once("exit", (code, signal) => {
+  process.exitCode = code ?? (128 + constants.signals[signal]);
+});
