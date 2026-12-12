@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "d616c60aebcbed97406b6b8fffacc66caa6ec549",
+  "releaseTag": "v0.2.2",
+  "releaseCommit": "4e77bc47e6b6c9263bb422d00a0d0a79b2b195bf",
+  "binaries": {
+    "darwin-arm64": "94bedd2554d0324f8e2907ffbafcb96e55e963f6de981183737cd4cee8d72ae2",
+    "darwin-x64": "0e9e4721da0660223ebaa752f83fd0d491c907905cdfd779e237c4178e117aa2",
+    "linux-arm64": "1c0df91cc3cab131f0d2e24fab4dbbf0b916eb2e331661d82ade00949d9ebd20",
+    "linux-x64": "5489cb000fe140378739d6585b4e45d53bbe4cdcc5c50c398ca080ba5d0feb76"
+  }
+}
