@@ -3,8 +3,9 @@
   "mcpServers": {
     "gsd-browser": {
       "type": "stdio",
-      "command": "./bin/gsd-browser",
-      "args": ["mcp"]
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/bin/gsd-browser", "mcp"],
+      "extensions": {"com.openai": {"required": true}}
     }
   }
 }

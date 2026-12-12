@@ -49,9 +49,12 @@ test("one npm archive installs offline and starts its bundled CLI and MCP", { ti
 
   const config = json(join(root, "mcp.json")).mcpServers["gsd-browser"];
   assert.equal(config.type, "stdio");
-  assert.ok(config.command.startsWith("./"), "launcher is relative to the installed plugin");
+  assert.equal(config.command, "node", "MCP starts from any project directory");
+  assert.deepEqual(config.args, ["${PLUGIN_ROOT}/bin/gsd-browser", "mcp"]);
+  assert.equal(config.extensions["com.openai"].required, true);
+  const args = config.args.map(arg => arg.replaceAll("${PLUGIN_ROOT}", root));
   // Use an unrelated cwd, as the real Codex thread may run in another project.
-  const process = spawn(resolve(root, config.command), config.args, { cwd: directory, stdio: ["pipe", "pipe", "ignore"] });
+  const process = spawn(config.command, args, { cwd: directory, stdio: ["pipe", "pipe", "ignore"] });
   context.after(() => process.kill());
   const lines = createInterface({ input: process.stdout })[Symbol.asyncIterator]();
   function send(method, params, id) {
