@@ -28,11 +28,15 @@ test("one npm archive installs offline and starts its bundled CLI and MCP", { ti
 
   const dependencies = json(join(directory, "package.json")).dependencies;
   const [name] = Object.keys(dependencies);
+  assert.equal(name, "@marcus-rise/gsd-browser", "installed package identity");
   const root = join(directory, "node_modules", name);
   const manifestPath = join(root, "plugin.json");
   assert.ok(statSync(manifestPath, { throwIfNoEntry: false })?.isFile(), "archive has a portable plugin manifest");
-  assert.equal(json(manifestPath).name, name.split("/").at(-1));
+  const plugin = json(manifestPath);
   const packageJson = json(join(root, "package.json"));
+  assert.equal(plugin.name, "gsd-browser", "Codex plugin identity");
+  assert.equal(packageJson.version, "0.2.2", "npm release version");
+  assert.equal(plugin.version, packageJson.version, "Codex and npm use the same release version");
   assert.equal(packageJson.scripts, undefined, "no installation lifecycle scripts");
   assert.equal(packageJson.dependencies, undefined, "archive owns all runtime dependencies");
   assert.equal(packageJson.optionalDependencies, undefined, "Codex unpacks only this archive");

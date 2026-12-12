@@ -1,7 +1,37 @@
-# GSD Browser native npm plugin experiment
+# GSD Browser for Codex
 
-This experimental package embeds official GSD Browser 0.2.2 binaries for Linux and macOS on x64 and arm64. It contains the upstream skill, the dual upstream licenses, a portable plugin manifest, and a standard stdio MCP definition. Chrome or Chromium and Node.js must already be installed on the host.
+`@marcus-rise/gsd-browser` bundles the GSD Browser CLI, skill, and stdio MCP server. It supports Linux and macOS on x64 and arm64. Node.js 18 or later and Chrome or Chromium must be installed on the host.
 
-From the fork checkout, assemble the package with `node codex-npm/pack.mjs <output-directory> [asset-cache]`. The build verifies SHA-256 for every release binary. The optional cache accepts files named as in the upstream release. npm installation and MCP startup use the contents of the resulting archive without a download step.
+## Install from an archive
 
-Run the archive smoke test from the checkout with `GSD_BROWSER_NATIVE_PACK=<archive.tgz> node --test codex-npm/test/archive.test.mjs`.
+```sh
+npm install --ignore-scripts ./marcus-rise-gsd-browser-0.2.2.tgz
+./node_modules/.bin/gsd-browser --version
+```
+
+## Codex marketplace
+
+Once the package is published to npm, add this entry to `plugins` in `.agents/plugins/marketplace.json`.
+
+```json
+{
+  "name": "gsd-browser",
+  "source": {
+    "source": "npm",
+    "package": "@marcus-rise/gsd-browser",
+    "version": "0.2.2"
+  },
+  "policy": {"installation": "INSTALLED_BY_DEFAULT", "authentication": "ON_INSTALL"},
+  "category": "Developer Tools"
+}
+```
+
+## Build from source
+
+```sh
+output=$(mktemp -d)
+node codex-npm/pack.mjs "$output"
+GSD_BROWSER_NATIVE_PACK="$output/marcus-rise-gsd-browser-0.2.2.tgz" node --test codex-npm/test/archive.test.mjs
+```
+
+The build checks each official release binary against [its pinned SHA-256](upstream-release.json). Pass a directory of downloaded release assets as the second argument to `pack.mjs` to build offline.

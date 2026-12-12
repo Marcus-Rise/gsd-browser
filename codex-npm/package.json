@@ -1,8 +1,13 @@
 {
-  "name": "gsd-browser-native-npm-experiment",
-  "version": "0.2.2-experiment.1",
-  "description": "Experimental offline-installable GSD Browser plugin for Codex",
+  "name": "@marcus-rise/gsd-browser",
+  "version": "0.2.2",
+  "description": "GSD Browser CLI and Codex plugin",
   "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marcus-Rise/gsd-browser.git",
+    "directory": "codex-npm"
+  },
   "engines": { "node": ">=18" },
   "os": ["darwin", "linux"],
   "cpu": ["arm64", "x64"],
